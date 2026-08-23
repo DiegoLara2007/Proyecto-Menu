@@ -1,0 +1,100 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        String nombre = "";
+        String cargo = "";
+        String sueldo = "";
+        String telefono = "";
+        int opcion = 0;
+        boolean usuarioCreado = false;
+        while (opcion != 5) {
+ //Empezamos declarando el teclado, las variables y las opciones
+ //con el elemento de usuario falso para que no halla un perfil creado
+        System.out.println("-----------------------");
+        System.out.println("|         MENU        |");
+        System.out.println("| 1 - Crear Perfil    |");
+        System.out.println("| 2 - Ver Perfil      |");
+        System.out.println("| 3 - Editar Perfil   |");
+        System.out.println("| 4 - Borrar Perfil   |");
+        System.out.println("| 5 - Cerrar Menu     |");
+        System.out.println("-----------------------");
+        System.out.print("Ingrese opción valida: ");
+        opcion = teclado.nextInt();
+        teclado.nextLine();
+//Aqui despues de escojer una opcion que previamente se halla puesto valida en las opciones 
+//que solo vale del 1 hasta 5 por el code while que repite hasta que elijan otra 
+     switch (opcion) {
+
+        case 1:
+            if (usuarioCreado) {
+            System.out.println("Ya existe un usuario en la base de datos");
+            break;
+            }
+            System.out.print("Escriba su nombre: ");
+            nombre = teclado.nextLine();
+            System.out.print("¿Que cargo ocupa actualmente?: ");
+            cargo = teclado.nextLine();
+            System.out.print("¿Cuanto ganas?: ");
+            sueldo = teclado.nextLine();
+            System.out.print("¿Cual es tu numero telefonico?: ");
+            telefono = teclado.nextLine();
+            usuarioCreado = true;
+            System.out.println("Usuario fue creado correctamente");
+            break;
+ // despues de esta opción se guarda la variable en el code y pasa a ser verdadero el usuario                  
+        case 2:
+            if (!usuarioCreado) {
+            System.out.println("No hay ningun usuario creado");
+            break;
+            }
+            System.out.println("--- DATOS DEL USUARIO ---");
+            System.out.println("Nombre: " + nombre);
+            System.out.println("Cargo: " + cargo);
+            System.out.println("Sueldo: " + sueldo);
+            System.out.println("Telefono: " + telefono);
+            break;
+// aqui se ve el perfil del usuario mostrando las variables guardadas, que solo sirve para uno por el moment
+        case 3:
+            if (!usuarioCreado) {
+            System.out.println("No hay ningun usuario para ser editar");
+            break;
+            }
+            System.out.print("Nuevo nombre: ");
+            nombre = teclado.nextLine();
+            System.out.print("Nuevo cargo: ");
+            cargo = teclado.nextLine();
+            System.out.print("Nuevo sueldo: ");
+            sueldo = teclado.nextLine();
+            System.out.print("Nuevo telefono: ");
+            telefono = teclado.nextLine();
+            System.out.println("Usuario fue editado correctamente");
+            break;
+// aqui solo se vulve a reescribir las variables 
+        case 4:
+            if (!usuarioCreado) {
+            System.out.println("No hay ningun usuario para ser borrar");
+            break;
+            }
+            nombre = "";
+            cargo = "";
+            sueldo = "";
+            telefono = "";
+            usuarioCreado = false;
+            System.out.println("Usuario fue borrado correctamente");
+            break;
+// aqui al elejir la opcion se reescriben pero con la variable vacia para volver a reescribirse                  
+        case 5:
+            System.out.println("Programa terminado, gracias por tu atención");
+            break;
+// se cierra el programa y se calcela el teclado para que no se use mas y se muentra el mensaje 
+        default:
+            System.out.println("Opción no valida");
+            }
+            System.out.println();
+        }
+        teclado.close();
+    }
+}
